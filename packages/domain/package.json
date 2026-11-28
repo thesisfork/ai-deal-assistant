@@ -1,0 +1,14 @@
+{
+  "name": "@deal/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "领域模型：商品实体、报价、到手价引擎、方案生成（纯函数，无 UI 依赖）",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

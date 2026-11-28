@@ -1,0 +1,1326 @@
+{
+  "report_type": "api_smoke_test",
+  "report_version": "0.1",
+  "generated_at": "2026-11-28T15:12:47+08:00",
+  "mode": "mock",
+  "python_version": "3.13.5",
+  "phase0_dir": "/Users/dengwei.daviant/Desktop/for-me/ai-deal-assistant/phase0",
+  "doc": "phase0/02-数据验证/01-数据源验证清单.md",
+  "summary": {
+    "total_cases": 10,
+    "executed": 10,
+    "pass": 8,
+    "warn": 2,
+    "fail": 0,
+    "skipped": 0,
+    "skipped_platforms": 0,
+    "verdict": "MOCK_PASS"
+  },
+  "skipped_platforms": {},
+  "credentials_present": {
+    "taobao": false,
+    "jd": false,
+    "pdd": false
+  },
+  "coverage_10_items": [
+    {
+      "id": "goods_search",
+      "name": "商品检索",
+      "cases": [
+        "tbk_search",
+        "jd_goods_query",
+        "pdd_goods_search"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过",
+      "note": "mock 验证字段可解析；真实 100 商品成功率与相关度需 --real + 人工抽检"
+    },
+    {
+      "id": "price",
+      "name": "价格",
+      "cases": [
+        "tbk_search",
+        "jd_goods_query",
+        "pdd_goods_search"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过",
+      "note": "mock 验证价格字段存在；真实页面价一致性与口径需人工核对"
+    },
+    {
+      "id": "coupon",
+      "name": "券",
+      "cases": [
+        "tbk_search",
+        "tbk_coupon",
+        "jd_goods_query",
+        "pdd_goods_search"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过",
+      "note": "mock 验证券三要素字段；领券链接可达性需 --real + 抽检"
+    },
+    {
+      "id": "landed_price_fields",
+      "name": "到手价字段",
+      "cases": [
+        "tbk_search",
+        "jd_goods_query",
+        "pdd_goods_search"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过；结论：不直出，需自算",
+      "note": "预期结论：联盟不直出到手价，需按规则引擎自算；促销/会员价字段权限【待验证】"
+    },
+    {
+      "id": "link_convert",
+      "name": "转链",
+      "cases": [
+        "tbk_convert",
+        "jd_convert",
+        "pdd_convert"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过",
+      "note": "mock 验证转链字段；真实转链成功率与落地页参数需 --real + 真机抽检"
+    },
+    {
+      "id": "commission",
+      "name": "佣金",
+      "cases": [
+        "tbk_search",
+        "jd_goods_query",
+        "pdd_goods_search"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过",
+      "note": "mock 验证佣金字段；真实佣金率与联盟后台一致性需抽样核对"
+    },
+    {
+      "id": "rate_limit",
+      "name": "限流",
+      "cases": [],
+      "status": "SKIP",
+      "detail": "需真实凭据 + 人工专项",
+      "note": "需真实凭据 + 阶梯压测，本脚本不自动压测（避免触发平台风控）"
+    },
+    {
+      "id": "error_code",
+      "name": "错误码",
+      "cases": [
+        "tbk_error_probe",
+        "jd_error_probe",
+        "pdd_error_probe"
+      ],
+      "status": "PASS",
+      "detail": "mock 字段/结构校验通过",
+      "note": "mock 验证错误结构可解析；真实错误码需 --real（脚本用无效签名探针）"
+    },
+    {
+      "id": "freshness",
+      "name": "时效",
+      "cases": [],
+      "status": "SKIP",
+      "detail": "需真实凭据 + 人工专项",
+      "note": "需真实凭据 + 24h 定时快照序列，人工专项"
+    },
+    {
+      "id": "offline",
+      "name": "商品下架",
+      "cases": [],
+      "status": "SKIP",
+      "detail": "需真实凭据 + 人工专项",
+      "note": "需真实凭据 + 下架商品样本，人工专项"
+    }
+  ],
+  "cases": [
+    {
+      "id": "tbk_search",
+      "platform": "taobao",
+      "platform_cn": "淘宝联盟",
+      "title": "商品物料搜索",
+      "api": "taobao.tbk.dg.material.optional.upgrade",
+      "probe": false,
+      "covers": [
+        "goods_search",
+        "price",
+        "coupon",
+        "commission",
+        "landed_price_fields"
+      ],
+      "conclusions": [
+        "到手价不直出：物料接口给标价+券要素，需规则引擎自算（PRD 06 §5）",
+        "券门槛/有效期/剩余量为券可用性校验的关键字段，必须齐全"
+      ],
+      "fields_expected": [
+        {
+          "field": "item_id",
+          "label": "商品 ID",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.item_id",
+          "note": ""
+        },
+        {
+          "field": "title",
+          "label": "商品标题",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.title",
+          "note": ""
+        },
+        {
+          "field": "pict_url",
+          "label": "主图",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.pict_url",
+          "note": ""
+        },
+        {
+          "field": "reserve_price",
+          "label": "划线价",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.reserve_price",
+          "note": ""
+        },
+        {
+          "field": "zk_final_price",
+          "label": "折后价",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.zk_final_price",
+          "note": ""
+        },
+        {
+          "field": "coupon_amount",
+          "label": "券面额",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_amount",
+          "note": ""
+        },
+        {
+          "field": "coupon_start_fee",
+          "label": "券门槛",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_start_fee",
+          "note": ""
+        },
+        {
+          "field": "coupon_end_time",
+          "label": "券有效期",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_end_time",
+          "note": ""
+        },
+        {
+          "field": "commission_rate",
+          "label": "佣金率（单位待验证）",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.commission_rate",
+          "note": ""
+        },
+        {
+          "field": "coupon_click_url",
+          "label": "领券链接",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_click_url",
+          "note": ""
+        },
+        {
+          "field": "item_url",
+          "label": "商品链接",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.item_url",
+          "note": ""
+        },
+        {
+          "field": "shop_title",
+          "label": "店铺名",
+          "level": "required",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.shop_title",
+          "note": ""
+        },
+        {
+          "field": "volume",
+          "label": "销量",
+          "level": "optional",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.volume",
+          "note": ""
+        },
+        {
+          "field": "price_promotion_info",
+          "label": "促销/会员价字段",
+          "level": "optional",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.price_promotion_info",
+          "note": "权限与字段名【待验证】；缺失属预期，到手价需自算"
+        }
+      ],
+      "status": "WARN",
+      "elapsed_ms": 0.07,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "item_id",
+          "label": "商品 ID",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.item_id",
+          "level": "required",
+          "found": true,
+          "preview": "MOCK-TB-100001"
+        },
+        {
+          "field": "title",
+          "label": "商品标题",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.title",
+          "level": "required",
+          "found": true,
+          "preview": "【模拟】示例品牌 示例耳机 Pro 3 主动降噪"
+        },
+        {
+          "field": "pict_url",
+          "label": "主图",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.pict_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/tb-100001.jpg"
+        },
+        {
+          "field": "reserve_price",
+          "label": "划线价",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.reserve_price",
+          "level": "required",
+          "found": true,
+          "preview": "999.00"
+        },
+        {
+          "field": "zk_final_price",
+          "label": "折后价",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.zk_final_price",
+          "level": "required",
+          "found": true,
+          "preview": "699.00"
+        },
+        {
+          "field": "coupon_amount",
+          "label": "券面额",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_amount",
+          "level": "required",
+          "found": true,
+          "preview": "100"
+        },
+        {
+          "field": "coupon_start_fee",
+          "label": "券门槛",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_start_fee",
+          "level": "required",
+          "found": true,
+          "preview": "699"
+        },
+        {
+          "field": "coupon_end_time",
+          "label": "券有效期",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_end_time",
+          "level": "required",
+          "found": true,
+          "preview": "2026-12-31"
+        },
+        {
+          "field": "commission_rate",
+          "label": "佣金率（单位待验证）",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.commission_rate",
+          "level": "required",
+          "found": true,
+          "preview": "300"
+        },
+        {
+          "field": "coupon_click_url",
+          "label": "领券链接",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.coupon_click_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/tb-100001/..."
+        },
+        {
+          "field": "item_url",
+          "label": "商品链接",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.item_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/tb-100001/..."
+        },
+        {
+          "field": "shop_title",
+          "label": "店铺名",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.shop_title",
+          "level": "required",
+          "found": true,
+          "preview": "【模拟】示例旗舰店"
+        },
+        {
+          "field": "volume",
+          "label": "销量",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.volume",
+          "level": "optional",
+          "found": true,
+          "preview": "1000"
+        },
+        {
+          "field": "price_promotion_info",
+          "label": "促销/会员价字段",
+          "path": "tbk_dg_material_optional_upgrade_response.result_list.map_data.0.price_promotion_info",
+          "level": "optional",
+          "found": false,
+          "preview": null
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "tbk_dg_material_optional_upgrade_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "tbk_coupon",
+      "platform": "taobao",
+      "platform_cn": "淘宝联盟",
+      "title": "优惠券查询",
+      "api": "taobao.tbk.coupon.get",
+      "probe": false,
+      "covers": [
+        "coupon"
+      ],
+      "conclusions": [
+        "mock 响应结构为脚本自拟，真实结构以官方文档为准"
+      ],
+      "fields_expected": [
+        {
+          "field": "coupon_amount",
+          "label": "券面额",
+          "level": "required",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_amount",
+          "note": ""
+        },
+        {
+          "field": "coupon_start_fee",
+          "label": "券门槛",
+          "level": "required",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_start_fee",
+          "note": ""
+        },
+        {
+          "field": "coupon_start_time",
+          "label": "开始时间",
+          "level": "required",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_start_time",
+          "note": ""
+        },
+        {
+          "field": "coupon_end_time",
+          "label": "结束时间",
+          "level": "required",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_end_time",
+          "note": ""
+        },
+        {
+          "field": "coupon_remain_count",
+          "label": "剩余数量",
+          "level": "required",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_remain_count",
+          "note": ""
+        },
+        {
+          "field": "coupon_click_url",
+          "label": "领券链接",
+          "level": "required",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_click_url",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.03,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "coupon_amount",
+          "label": "券面额",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_amount",
+          "level": "required",
+          "found": true,
+          "preview": "100"
+        },
+        {
+          "field": "coupon_start_fee",
+          "label": "券门槛",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_start_fee",
+          "level": "required",
+          "found": true,
+          "preview": "699"
+        },
+        {
+          "field": "coupon_start_time",
+          "label": "开始时间",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_start_time",
+          "level": "required",
+          "found": true,
+          "preview": "2026-12-01"
+        },
+        {
+          "field": "coupon_end_time",
+          "label": "结束时间",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_end_time",
+          "level": "required",
+          "found": true,
+          "preview": "2026-12-31"
+        },
+        {
+          "field": "coupon_remain_count",
+          "label": "剩余数量",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_remain_count",
+          "level": "required",
+          "found": true,
+          "preview": "500"
+        },
+        {
+          "field": "coupon_click_url",
+          "label": "领券链接",
+          "path": "taobao_tbk_coupon_get_response.result.coupon_list.0.coupon_click_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/tb-100001/..."
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "taobao_tbk_coupon_get_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "tbk_convert",
+      "platform": "taobao",
+      "platform_cn": "淘宝联盟",
+      "title": "通用转链",
+      "api": "taobao.tbk.dg.general.link.convert",
+      "probe": false,
+      "covers": [
+        "link_convert"
+      ],
+      "conclusions": [
+        "转链必须带 PID（adzone_id/site_id），否则无法归因"
+      ],
+      "fields_expected": [
+        {
+          "field": "click_url",
+          "label": "推广链接",
+          "level": "required",
+          "path": "tbk_dg_general_link_convert_response.data.model.click_url",
+          "note": ""
+        },
+        {
+          "field": "short_url",
+          "label": "短链",
+          "level": "required",
+          "path": "tbk_dg_general_link_convert_response.data.model.short_url",
+          "note": ""
+        },
+        {
+          "field": "tpwd",
+          "label": "淘口令",
+          "level": "optional",
+          "path": "tbk_dg_general_link_convert_response.data.model.tpwd",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.01,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "click_url",
+          "label": "推广链接",
+          "path": "tbk_dg_general_link_convert_response.data.model.click_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/tb-100001/..."
+        },
+        {
+          "field": "short_url",
+          "label": "短链",
+          "path": "tbk_dg_general_link_convert_response.data.model.short_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/s/tb100001"
+        },
+        {
+          "field": "tpwd",
+          "label": "淘口令",
+          "path": "tbk_dg_general_link_convert_response.data.model.tpwd",
+          "level": "optional",
+          "found": true,
+          "preview": "￥MOCK0TPWD0￥"
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "tbk_dg_general_link_convert_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "tbk_error_probe",
+      "platform": "taobao",
+      "platform_cn": "淘宝联盟",
+      "title": "错误码探针（无效签名）",
+      "api": "taobao.tbk.dg.material.optional.upgrade",
+      "probe": true,
+      "covers": [
+        "error_code"
+      ],
+      "conclusions": [
+        "错误码 → 降级动作映射必须显式（见表后说明）；错误信息不得含敏感数据"
+      ],
+      "fields_expected": [
+        {
+          "field": "code",
+          "label": "错误码",
+          "level": "required",
+          "path": "error_response.code",
+          "note": ""
+        },
+        {
+          "field": "msg",
+          "label": "错误信息",
+          "level": "required",
+          "path": "error_response.msg",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.01,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "code",
+          "label": "错误码",
+          "path": "error_response.code",
+          "level": "required",
+          "found": true,
+          "preview": "15"
+        },
+        {
+          "field": "msg",
+          "label": "错误信息",
+          "path": "error_response.msg",
+          "level": "required",
+          "found": true,
+          "preview": "Invalid signature"
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "error_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "jd_goods_query",
+      "platform": "jd",
+      "platform_cn": "京东联盟",
+      "title": "商品检索",
+      "api": "jd.union.open.goods.query",
+      "probe": false,
+      "covers": [
+        "goods_search",
+        "price",
+        "coupon",
+        "commission",
+        "landed_price_fields"
+      ],
+      "conclusions": [
+        "queryResult 是 JSON 字符串，需二次解析（脚本已处理）",
+        "推广价/券后价 ≠ 京东实时成交价，方案必须标注置信度与 TTL"
+      ],
+      "fields_expected": [
+        {
+          "field": "skuId",
+          "label": "SKU ID",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.skuId",
+          "note": ""
+        },
+        {
+          "field": "goodsName",
+          "label": "商品标题",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.goodsName",
+          "note": ""
+        },
+        {
+          "field": "price",
+          "label": "推广价",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.priceInfo.price",
+          "note": ""
+        },
+        {
+          "field": "lowestPrice",
+          "label": "最低价",
+          "level": "optional",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.priceInfo.lowestPrice",
+          "note": ""
+        },
+        {
+          "field": "coupon.discount",
+          "label": "券面额",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.couponInfo.couponList.0.discount",
+          "note": ""
+        },
+        {
+          "field": "coupon.quota",
+          "label": "券门槛",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.couponInfo.couponList.0.quota",
+          "note": ""
+        },
+        {
+          "field": "commission",
+          "label": "佣金金额",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.commissionInfo.commission",
+          "note": ""
+        },
+        {
+          "field": "commissionShare",
+          "label": "佣金比例",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.commissionInfo.commissionShare",
+          "note": ""
+        },
+        {
+          "field": "image",
+          "label": "主图",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.imageInfo.imageList.0.url",
+          "note": ""
+        },
+        {
+          "field": "shopName",
+          "label": "店铺名",
+          "level": "required",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.shopInfo.shopName",
+          "note": ""
+        },
+        {
+          "field": "inOrderCount30Days",
+          "label": "30 天引单量",
+          "level": "optional",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.inOrderCount30Days",
+          "note": ""
+        },
+        {
+          "field": "historyPrice",
+          "label": "历史价字段",
+          "level": "optional",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.priceInfo.historyPrice",
+          "note": "是否返回【待验证】；历史价优先走 L2 数据服务"
+        }
+      ],
+      "status": "WARN",
+      "elapsed_ms": 0.19,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "skuId",
+          "label": "SKU ID",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.skuId",
+          "level": "required",
+          "found": true,
+          "preview": "100000000001"
+        },
+        {
+          "field": "goodsName",
+          "label": "商品标题",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.goodsName",
+          "level": "required",
+          "found": true,
+          "preview": "【模拟】示例品牌 示例手机 12 256G"
+        },
+        {
+          "field": "price",
+          "label": "推广价",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.priceInfo.price",
+          "level": "required",
+          "found": true,
+          "preview": "3999.0"
+        },
+        {
+          "field": "lowestPrice",
+          "label": "最低价",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.priceInfo.lowestPrice",
+          "level": "optional",
+          "found": true,
+          "preview": "3899.0"
+        },
+        {
+          "field": "coupon.discount",
+          "label": "券面额",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.couponInfo.couponList.0.discount",
+          "level": "required",
+          "found": true,
+          "preview": "200.0"
+        },
+        {
+          "field": "coupon.quota",
+          "label": "券门槛",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.couponInfo.couponList.0.quota",
+          "level": "required",
+          "found": true,
+          "preview": "3000.0"
+        },
+        {
+          "field": "commission",
+          "label": "佣金金额",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.commissionInfo.commission",
+          "level": "required",
+          "found": true,
+          "preview": "119.97"
+        },
+        {
+          "field": "commissionShare",
+          "label": "佣金比例",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.commissionInfo.commissionShare",
+          "level": "required",
+          "found": true,
+          "preview": "3.0"
+        },
+        {
+          "field": "image",
+          "label": "主图",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.imageInfo.imageList.0.url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/jd-1000000..."
+        },
+        {
+          "field": "shopName",
+          "label": "店铺名",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.shopInfo.shopName",
+          "level": "required",
+          "found": true,
+          "preview": "【模拟】示例自营旗舰店"
+        },
+        {
+          "field": "inOrderCount30Days",
+          "label": "30 天引单量",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.inOrderCount30Days",
+          "level": "optional",
+          "found": true,
+          "preview": "123"
+        },
+        {
+          "field": "historyPrice",
+          "label": "历史价字段",
+          "path": "jd_union_open_goods_query_responce.queryResult.data.0.priceInfo.historyPrice",
+          "level": "optional",
+          "found": false,
+          "preview": null
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "jd_union_open_goods_query_responce"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "jd_convert",
+      "platform": "jd",
+      "platform_cn": "京东联盟",
+      "title": "转链",
+      "api": "jd.union.open.promotion.common.get",
+      "probe": false,
+      "covers": [
+        "link_convert"
+      ],
+      "conclusions": [
+        "转链需 siteId/positionId；点击归因以联盟回传为准"
+      ],
+      "fields_expected": [
+        {
+          "field": "clickURL",
+          "label": "推广链接",
+          "level": "required",
+          "path": "jd_union_open_promotion_common_get_responce.queryResult.data.clickURL",
+          "note": ""
+        },
+        {
+          "field": "shortURL",
+          "label": "短链",
+          "level": "required",
+          "path": "jd_union_open_promotion_common_get_responce.queryResult.data.shortURL",
+          "note": ""
+        },
+        {
+          "field": "jCommand",
+          "label": "小程序口令",
+          "level": "optional",
+          "path": "jd_union_open_promotion_common_get_responce.queryResult.data.jCommand",
+          "note": "是否返回【待验证】"
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.02,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "clickURL",
+          "label": "推广链接",
+          "path": "jd_union_open_promotion_common_get_responce.queryResult.data.clickURL",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/jd-1000000..."
+        },
+        {
+          "field": "shortURL",
+          "label": "短链",
+          "path": "jd_union_open_promotion_common_get_responce.queryResult.data.shortURL",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/s/jd100000..."
+        },
+        {
+          "field": "jCommand",
+          "label": "小程序口令",
+          "path": "jd_union_open_promotion_common_get_responce.queryResult.data.jCommand",
+          "level": "optional",
+          "found": true,
+          "preview": "【模拟】小程序口令"
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "jd_union_open_promotion_common_get_responce"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "jd_error_probe",
+      "platform": "jd",
+      "platform_cn": "京东联盟",
+      "title": "错误码探针（无效签名）",
+      "api": "jd.union.open.goods.query",
+      "probe": true,
+      "covers": [
+        "error_code"
+      ],
+      "conclusions": [
+        "JOS 错误字段名以真实返回为准；探针只验证可解析性"
+      ],
+      "fields_expected": [
+        {
+          "field": "code",
+          "label": "错误码",
+          "level": "required",
+          "path": "error_response.code",
+          "note": ""
+        },
+        {
+          "field": "msg",
+          "label": "错误信息",
+          "level": "required",
+          "path": "error_response.zh_desc",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.0,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "code",
+          "label": "错误码",
+          "path": "error_response.code",
+          "level": "required",
+          "found": true,
+          "preview": "1001"
+        },
+        {
+          "field": "msg",
+          "label": "错误信息",
+          "path": "error_response.zh_desc",
+          "level": "required",
+          "found": true,
+          "preview": "签名验证失败"
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "error_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "pdd_goods_search",
+      "platform": "pdd",
+      "platform_cn": "多多进宝",
+      "title": "商品检索",
+      "api": "pdd.ddk.goods.search",
+      "probe": false,
+      "covers": [
+        "goods_search",
+        "price",
+        "coupon",
+        "commission",
+        "landed_price_fields"
+      ],
+      "conclusions": [
+        "价格/券字段单位为「分」，计算前必须 /100（否则误差 100 倍）",
+        "百亿补贴价是否直接体现在 min_group_price，需真实联调确认"
+      ],
+      "fields_expected": [
+        {
+          "field": "goods_id",
+          "label": "商品 ID",
+          "level": "required",
+          "path": "goods_search_response.goods_list.0.goods_id",
+          "note": "新版可能以 goods_sign 为主"
+        },
+        {
+          "field": "goods_sign",
+          "label": "商品标识 goods_sign",
+          "level": "required",
+          "path": "goods_search_response.goods_list.0.goods_sign",
+          "note": "转链用哪个标识【待验证】"
+        },
+        {
+          "field": "goods_name",
+          "label": "商品标题",
+          "level": "required",
+          "path": "goods_search_response.goods_list.0.goods_name",
+          "note": ""
+        },
+        {
+          "field": "goods_image_url",
+          "label": "主图",
+          "level": "required",
+          "path": "goods_search_response.goods_list.0.goods_image_url",
+          "note": ""
+        },
+        {
+          "field": "min_group_price",
+          "label": "拼团价（分）",
+          "level": "required",
+          "path": "goods_search_response.goods_list.0.min_group_price",
+          "note": "单位：分"
+        },
+        {
+          "field": "min_normal_price",
+          "label": "单买价（分）",
+          "level": "optional",
+          "path": "goods_search_response.goods_list.0.min_normal_price",
+          "note": ""
+        },
+        {
+          "field": "coupon_discount",
+          "label": "券面额（分）",
+          "level": "optional",
+          "path": "goods_search_response.goods_list.0.coupon_discount",
+          "note": "单位：分"
+        },
+        {
+          "field": "coupon_start_time",
+          "label": "券开始时间",
+          "level": "optional",
+          "path": "goods_search_response.goods_list.0.coupon_start_time",
+          "note": ""
+        },
+        {
+          "field": "coupon_end_time",
+          "label": "券结束时间",
+          "level": "optional",
+          "path": "goods_search_response.goods_list.0.coupon_end_time",
+          "note": ""
+        },
+        {
+          "field": "promotion_rate",
+          "label": "佣金比例",
+          "level": "required",
+          "path": "goods_search_response.goods_list.0.promotion_rate",
+          "note": "单位待验证"
+        },
+        {
+          "field": "sold_quantity",
+          "label": "销量",
+          "level": "optional",
+          "path": "goods_search_response.goods_list.0.sold_quantity",
+          "note": ""
+        },
+        {
+          "field": "has_coupon",
+          "label": "是否有券",
+          "level": "optional",
+          "path": "goods_search_response.goods_list.0.has_coupon",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.03,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "goods_id",
+          "label": "商品 ID",
+          "path": "goods_search_response.goods_list.0.goods_id",
+          "level": "required",
+          "found": true,
+          "preview": "100000000001"
+        },
+        {
+          "field": "goods_sign",
+          "label": "商品标识 goods_sign",
+          "path": "goods_search_response.goods_list.0.goods_sign",
+          "level": "required",
+          "found": true,
+          "preview": "MOCK-PDD-SIGN-0001"
+        },
+        {
+          "field": "goods_name",
+          "label": "商品标题",
+          "path": "goods_search_response.goods_list.0.goods_name",
+          "level": "required",
+          "found": true,
+          "preview": "【模拟】示例品牌 示例面霜 50ml"
+        },
+        {
+          "field": "goods_image_url",
+          "label": "主图",
+          "path": "goods_search_response.goods_list.0.goods_image_url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/pdd-100000..."
+        },
+        {
+          "field": "min_group_price",
+          "label": "拼团价（分）",
+          "path": "goods_search_response.goods_list.0.min_group_price",
+          "level": "required",
+          "found": true,
+          "preview": "19900"
+        },
+        {
+          "field": "min_normal_price",
+          "label": "单买价（分）",
+          "path": "goods_search_response.goods_list.0.min_normal_price",
+          "level": "optional",
+          "found": true,
+          "preview": "25900"
+        },
+        {
+          "field": "coupon_discount",
+          "label": "券面额（分）",
+          "path": "goods_search_response.goods_list.0.coupon_discount",
+          "level": "optional",
+          "found": true,
+          "preview": "3000"
+        },
+        {
+          "field": "coupon_start_time",
+          "label": "券开始时间",
+          "path": "goods_search_response.goods_list.0.coupon_start_time",
+          "level": "optional",
+          "found": true,
+          "preview": "1764547200"
+        },
+        {
+          "field": "coupon_end_time",
+          "label": "券结束时间",
+          "path": "goods_search_response.goods_list.0.coupon_end_time",
+          "level": "optional",
+          "found": true,
+          "preview": "1767225600"
+        },
+        {
+          "field": "promotion_rate",
+          "label": "佣金比例",
+          "path": "goods_search_response.goods_list.0.promotion_rate",
+          "level": "required",
+          "found": true,
+          "preview": "100"
+        },
+        {
+          "field": "sold_quantity",
+          "label": "销量",
+          "path": "goods_search_response.goods_list.0.sold_quantity",
+          "level": "optional",
+          "found": true,
+          "preview": "5000"
+        },
+        {
+          "field": "has_coupon",
+          "label": "是否有券",
+          "path": "goods_search_response.goods_list.0.has_coupon",
+          "level": "optional",
+          "found": true,
+          "preview": "True"
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "goods_search_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "pdd_convert",
+      "platform": "pdd",
+      "platform_cn": "多多进宝",
+      "title": "转链",
+      "api": "pdd.ddk.goods.promotion.url.generate",
+      "probe": false,
+      "covers": [
+        "link_convert"
+      ],
+      "conclusions": [
+        "新版接口以 goods_sign_list 为主，goods_id_list 兼容性【待验证】"
+      ],
+      "fields_expected": [
+        {
+          "field": "url",
+          "label": "推广链接",
+          "level": "required",
+          "path": "goods_promotion_url_generate_response.goods_promotion_url_list.0.url",
+          "note": ""
+        },
+        {
+          "field": "mobile_url",
+          "label": "移动端链接",
+          "level": "optional",
+          "path": "goods_promotion_url_generate_response.goods_promotion_url_list.0.mobile_url",
+          "note": ""
+        },
+        {
+          "field": "short_url",
+          "label": "短链",
+          "level": "optional",
+          "path": "goods_promotion_url_generate_response.goods_promotion_url_list.0.short_url",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.01,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "url",
+          "label": "推广链接",
+          "path": "goods_promotion_url_generate_response.goods_promotion_url_list.0.url",
+          "level": "required",
+          "found": true,
+          "preview": "https://example.invalid/mock/pdd-100000..."
+        },
+        {
+          "field": "mobile_url",
+          "label": "移动端链接",
+          "path": "goods_promotion_url_generate_response.goods_promotion_url_list.0.mobile_url",
+          "level": "optional",
+          "found": true,
+          "preview": "https://example.invalid/mock/pdd-100000..."
+        },
+        {
+          "field": "short_url",
+          "label": "短链",
+          "path": "goods_promotion_url_generate_response.goods_promotion_url_list.0.short_url",
+          "level": "optional",
+          "found": true,
+          "preview": "https://example.invalid/mock/s/pdd10000..."
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "goods_promotion_url_generate_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    },
+    {
+      "id": "pdd_error_probe",
+      "platform": "pdd",
+      "platform_cn": "多多进宝",
+      "title": "错误码探针（无效签名）",
+      "api": "pdd.ddk.goods.search",
+      "probe": true,
+      "covers": [
+        "error_code"
+      ],
+      "conclusions": [
+        "拼多多错误结构以真实返回为准；探针只验证可解析性"
+      ],
+      "fields_expected": [
+        {
+          "field": "code",
+          "label": "错误码",
+          "level": "required",
+          "path": "error_response.error_code",
+          "note": ""
+        },
+        {
+          "field": "msg",
+          "label": "错误信息",
+          "level": "required",
+          "path": "error_response.error_msg",
+          "note": ""
+        }
+      ],
+      "status": "PASS",
+      "elapsed_ms": 0.0,
+      "http_status": "MOCK",
+      "fields": [
+        {
+          "field": "code",
+          "label": "错误码",
+          "path": "error_response.error_code",
+          "level": "required",
+          "found": true,
+          "preview": "10001"
+        },
+        {
+          "field": "msg",
+          "label": "错误信息",
+          "path": "error_response.error_msg",
+          "level": "required",
+          "found": true,
+          "preview": "invalid sign"
+        }
+      ],
+      "response_keys": [
+        "_mock",
+        "_note",
+        "error_response"
+      ],
+      "error": null,
+      "skip_reason": null
+    }
+  ],
+  "conclusion": [
+    "联盟接口不直接返回到手价：淘宝/京东/拼多多均只给标价/推广价 + 券要素，到手价必须由确定性规则引擎自算（PRD 06 §5）。",
+    "拼多多价格/券字段单位为「分」，京东 queryResult 为 JSON 字符串，解析时必须显式处理（脚本已实现）。",
+    "佣金率单位、促销/会员价字段权限、历史价字段是否可用，均需真实联调确认（字段清单见各用例）。",
+    "限流/时效/下架三项无法用单次冒烟验证，需真实凭据 + 压测/定时快照/下架样本专项。",
+    "mock 模式结论仅代表脚本链路与字段提取逻辑可用，不代表真实接口已跑通；Gate 0 - G2 以 --real 报告为准。"
+  ],
+  "notes": []
+}

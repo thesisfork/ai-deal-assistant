@@ -1,0 +1,17 @@
+{
+  "name": "@deal/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "搜价 Agent：输入解析 → 多平台搜价 → 到手价比较 → 方案生成（MVP 为 deterministic mock，可替换真实 LLM/API）",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@deal/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

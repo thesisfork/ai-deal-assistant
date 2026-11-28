@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好价助手 · Phase 0 可点击原型</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="desk">
+
+  <aside class="rail" aria-label="原型导航">
+    <div class="rail-brand">
+      <span class="rail-seal">好价</span>
+      <div>
+        <strong>好价助手</strong>
+        <em>Phase 0 · 可点击原型</em>
+      </div>
+    </div>
+    <p class="rail-lede">把一件商品的价格算给你看，并替你盯着。<br>数据为演示示例，非真实报价。</p>
+    <ol class="rail-list" id="railList">
+      <li><button data-jump="home"><i>01</i>输入商品</button></li>
+      <li><button data-jump="recognize"><i>02</i>确认识别</button></li>
+      <li><button data-jump="search"><i>03</i>全网寻源</button></li>
+      <li><button data-jump="results"><i>04</i>购买方案</button></li>
+      <li><button data-jump="detail"><i>05</i>价格明细</button></li>
+      <li><button data-jump="target"><i>06</i>心理价位</button></li>
+      <li><button data-jump="monitor"><i>07</i>监控列表</button></li>
+      <li><button data-jump="verify"><i>08</i>截图核价</button></li>
+      <li><button data-jump="alert"><i>09</i>降价提醒</button></li>
+      <li><button data-jump="profile"><i>10</i>身份与设置</button></li>
+    </ol>
+    <div class="rail-key">
+      <b>可用性测试任务</b>
+      <span>① 比一次价 ② 设心理价并开监控 ③ 用结算页截图核价</span>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="phone" role="application" aria-label="好价助手 App 原型">
+      <div class="phone-notch" aria-hidden="true"></div>
+      <div class="statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="statusbar-right">5G&nbsp;&nbsp;100%</span>
+      </div>
+
+      <div class="app">
+
+        <!-- ===== 01 输入 ===== -->
+        <section class="screen is-active" id="s-home" aria-labelledby="homeTitle">
+          <header class="appbar">
+            <div class="wordmark"><span class="seal">好价</span><b>好价助手</b></div>
+            <button class="iconbtn" data-jump="profile" aria-label="身份与设置">设置</button>
+          </header>
+
+          <div class="scroll">
+            <h1 class="display" id="homeTitle">这个，值得买吗？</h1>
+            <p class="lede">发我链接、截图或名字。<br>我把全网到手价算给你看，不合适就替你盯着。</p>
+
+            <div class="inputcard receipt-flat">
+              <div class="seg" role="tablist" aria-label="输入方式">
+                <button class="seg-btn is-on" role="tab" aria-selected="true">链接</button>
+                <button class="seg-btn" role="tab" aria-selected="false">截图</button>
+                <button class="seg-btn" role="tab" aria-selected="false">名称</button>
+              </div>
+              <label class="field">
+                <span class="field-label">粘贴链接、淘口令，或直接说商品名</span>
+                <textarea id="inputBox" rows="3" placeholder="例：Sony WH-1000XM6 黑色，帮我看看哪里便宜">Sony WH-1000XM6 黑色，帮我看看哪里便宜</textarea>
+              </label>
+              <button class="btn btn-primary btn-block" data-action="start-compare">开始比价</button>
+              <p class="tiny">只接入官方联盟与授权数据，不爬页面、不代下单。</p>
+            </div>
+
+            <div class="quick">
+              <span class="quick-label">试试</span>
+              <button class="chip-btn" data-fill="Sony WH-1000XM6 黑色">Sony WH-1000XM6</button>
+              <button class="chip-btn" data-fill="戴森 V15 Detect 吸尘器">戴森 V15</button>
+              <button class="chip-btn" data-fill="iPhone 17 256G 黑色">iPhone 17</button>
+            </div>
+
+            <div class="ledger-stat">
+              <div class="stat-main"><span class="cur">¥</span>1,286</div>
+              <div class="stat-side">
+                <b>本月为你省下</b>
+                <span>12 次比价 · 3 个监控 · 1 次核价</span>
+              </div>
+            </div>
+
+            <div class="section-head"><h2>最近</h2><button class="linkbtn">全部</button></div>
+            <button class="rowcard" data-jump="detail">
+              <span class="row-thumb thumb-a">XM6</span>
+              <span class="row-body"><b>Sony WH-1000XM6</b><span>京东自营 · 我的到手价</span></span>
+              <span class="row-price"><b>¥2,089</b><span>近 90 天低位</span></span>
+            </button>
+            <button class="rowcard" data-jump="monitor">
+              <span class="row-thumb thumb-b">V15</span>
+              <span class="row-body"><b>戴森 V15 Detect</b><span>监控中 · 目标 ¥3,200</span></span>
+              <span class="row-price"><b>¥3,499</b><span>距目标 ¥299</span></span>
+            </button>
+
+            <p class="home-foot">价格来自官方联盟与授权数据 · 以结算页为准<br>AI 生成的推荐理由与价格解读已带标识 · 含推广佣金链接</p>
+          </div>
+        </section>
+
+        <!-- ===== 02 识别确认 ===== -->
+        <section class="screen" id="s-recognize" aria-labelledby="recTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="recTitle">确认商品</h2>
+            <span class="head-note">第 1 步 / 4</span>
+          </header>
+          <div class="scroll">
+            <div class="productcard">
+              <div class="product-visual" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="88" height="88"><path d="M30 66V50a30 30 0 0 1 60 0v16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><rect x="22" y="62" width="18" height="34" rx="9" fill="currentColor"/><rect x="80" y="62" width="18" height="34" rx="9" fill="currentColor"/></svg>
+              </div>
+              <div class="product-meta">
+                <span class="eyebrow">识别结果 · 96% 把握</span>
+                <h3>Sony WH-1000XM6</h3>
+                <p>头戴式无线降噪耳机 · 黑色 · 国行</p>
+                <div class="tags"><span class="tag">3C 数码</span><span class="tag">标品</span><span class="tag">可全网友好比价</span></div>
+              </div>
+            </div>
+
+            <div class="ask">
+              <h3>是这个吗？</h3>
+              <p class="small">识别错了会算错价，确认一下更稳。</p>
+              <div class="btn-row">
+                <button class="btn btn-primary" data-action="confirm-product">是的，算价</button>
+                <button class="btn btn-ghost" data-action="wrong-product">不对，换一个</button>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <b>为什么多一步？</b>
+              <span>同款不同规格价差可能上千（如国行 / 港版、容量、成色）。确认后再比价，避免给你错的方案。</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 03 寻源 ===== -->
+        <section class="screen" id="s-search" aria-labelledby="searchTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="searchTitle">正在算价</h2>
+            <span class="head-note">第 2 步 / 4</span>
+          </header>
+          <div class="scroll">
+            <div class="search-product">
+              <span class="row-thumb thumb-a">XM6</span>
+              <div><b>Sony WH-1000XM6</b><span>黑色 · 国行 · 1 件</span></div>
+            </div>
+
+            <ol class="progress" id="searchProgress">
+              <li class="done"><span class="dot"></span><b>识别商品</b><em>已确认</em></li>
+              <li class="done"><span class="dot"></span><b>淘宝 / 天猫</b><em>8 个报价</em></li>
+              <li class="done"><span class="dot"></span><b>京东</b><em>5 个报价</em></li>
+              <li class="running"><span class="dot"></span><b>拼多多</b><em>查询中…</em></li>
+              <li class="running"><span class="dot"></span><b>计算优惠与到手价</b><em>逐项核对</em></li>
+            </ol>
+
+            <div class="scan"><span></span></div>
+            <p class="tiny center">只展示已接入平台的最低价；没接入的会明确标注「未覆盖」。</p>
+            <button class="btn btn-ghost btn-block" data-jump="results" id="skipBtn">先看已有结果</button>
+          </div>
+        </section>
+
+        <!-- ===== 04 方案 ===== -->
+        <section class="screen" id="s-results" aria-labelledby="resTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="resTitle">全网比价</h2>
+            <button class="linkbtn" data-action="share">分享</button>
+          </header>
+          <div class="scroll">
+            <div class="result-head">
+              <div>
+                <h3>Sony WH-1000XM6</h3>
+                <p class="small">已接入 3 个平台 · 6 个可买方案 · 抓取于 12 分钟前</p>
+              </div>
+              <div class="seg seg-small" id="priceToggle" role="group" aria-label="价格口径">
+                <button class="seg-btn is-on" data-price="public">公开到手价</button>
+                <button class="seg-btn" data-price="mine">我的到手价</button>
+              </div>
+            </div>
+            <p class="tiny">「我的到手价」按你的 88VIP 身份估算；带「已核验」的来自结算页截图。</p>
+
+            <article class="receipt plan is-best" data-plan="jd">
+              <span class="stamp stamp-green">推荐</span>
+              <div class="plan-head">
+                <div><span class="platform">京东自营</span><h4>次日达 · 可开发票</h4></div>
+                <div class="plan-price"><em>到手价</em><b class="js-price" data-public="2149" data-mine="2089">¥2,089</b><s>¥2,799</s></div>
+              </div>
+              <div class="plan-tags"><span class="tag tag-good">近 90 天低位</span><span class="tag">已核实券</span><span class="tag tag-quiet">比常卖价低 9%</span></div>
+              <ul class="plan-lines">
+                <li><span>官方立减</span><i></i><b>−200</b></li>
+                <li><span>店铺券</span><i></i><b>−150</b></li>
+                <li><span>平台券 + 红包</span><i></i><b>−300</b></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn btn-primary btn-sm" data-jump="detail">看明细</button>
+                <button class="btn btn-ghost btn-sm" data-jump="target">按这个价盯着</button>
+              </div>
+            </article>
+
+            <article class="receipt plan" data-plan="tb">
+              <div class="plan-head">
+                <div><span class="platform">淘宝 · 官方旗舰店</span><h4>需领券 · 3 天到</h4></div>
+                <div class="plan-price"><em>到手价</em><b class="js-price" data-public="2129" data-mine="2069">¥2,069</b><s>¥2,799</s></div>
+              </div>
+              <div class="plan-tags"><span class="tag">7 天无理由</span><span class="tag tag-quiet">需领 2 张券</span></div>
+              <div class="plan-actions">
+                <button class="btn btn-ghost btn-sm" data-jump="detail">看明细</button>
+              </div>
+            </article>
+
+            <article class="receipt plan" data-plan="pdd">
+              <div class="plan-head">
+                <div><span class="platform">拼多多 · 百亿补贴</span><h4>48 小时发货</h4></div>
+                <div class="plan-price"><em>到手价</em><b class="js-price" data-public="2099" data-mine="2099">¥2,099</b><s>¥2,799</s></div>
+              </div>
+              <div class="plan-tags"><span class="tag tag-warn">第三方店铺，建议核验</span></div>
+              <div class="plan-actions">
+                <button class="btn btn-ghost btn-sm" data-jump="detail">看明细</button>
+              </div>
+            </article>
+
+            <div class="empty-slot">
+              <b>为什么没有「直播间价」？</b>
+              <span>你还没发直播间链接。发来后我会按场次盯着，但只做提醒，不代拍。</span>
+            </div>
+          </div>
+          <div class="sticky-cta">
+            <div><span>最低到手价</span><b id="stickyPrice">¥2,069</b></div>
+            <button class="btn btn-primary" data-jump="target">帮我盯着</button>
+          </div>
+        </section>
+
+        <!-- ===== 05 明细 ===== -->
+        <section class="screen" id="s-detail" aria-labelledby="detailTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="detailTitle">价格明细</h2>
+            <button class="linkbtn" data-jump="verify">截图核价</button>
+          </header>
+          <div class="scroll">
+            <article class="receipt bill">
+              <div class="bill-head">
+                <div><span class="eyebrow">比价单 · 2026-11-28</span><h3>Sony WH-1000XM6</h3><p class="small">京东自营 · 黑色 · 国行 · 1 件</p></div>
+                <span class="stamp stamp-red" id="verifiedStamp" hidden>已核验</span>
+              </div>
+
+              <ul class="bill-lines">
+                <li><span>商品价</span><i></i><b>¥2,799</b></li>
+                <li><span>官方立减</span><i></i><b>−200</b></li>
+                <li><span>店铺券</span><i></i><b>−150</b></li>
+                <li><span>平台券</span><i></i><b>−200</b></li>
+                <li><span>红包</span><i></i><b>−100</b></li>
+                <li><span>运费</span><i></i><b>¥0</b></li>
+              </ul>
+              <div class="bill-sub"><span>公开到手价</span><b>¥2,149</b></div>
+              <ul class="bill-lines mine">
+                <li><span>88VIP 专享券</span><i></i><b>−60</b></li>
+                <li class="verify-only"><span>支付立减（截图核价后）</span><i></i><b>−40</b></li>
+              </ul>
+              <div class="bill-total"><span>我的到手价</span><b id="detailMyPrice">¥2,089</b></div>
+              <p class="tiny center">价格为预估值 · 以结算页为准 · 抓取于 12 分钟前</p>
+            </article>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" data-action="buy">去京东购买</button>
+              <button class="btn btn-ghost" data-jump="target">帮我盯着</button>
+            </div>
+            <button class="textlink" data-action="copy">复制商品口令</button>
+
+            <div class="card">
+              <div class="section-head"><h2>近 90 天价格</h2><span class="tag tag-good">低于常卖价 9%</span></div>
+              <div class="spark" aria-hidden="true">
+                <span style="height:62%"></span><span style="height:58%"></span><span style="height:66%"></span><span style="height:54%"></span><span style="height:49%"></span><span style="height:57%"></span><span style="height:71%"></span><span style="height:78%"></span><span style="height:70%"></span><span style="height:63%"></span><span style="height:59%"></span><span style="height:52%"></span><span style="height:47%"></span><span style="height:44%"></span><span style="height:50%"></span><span style="height:61%"></span><span style="height:68%"></span><span style="height:74%"></span><span style="height:66%"></span><span style="height:55%"></span><span style="height:46%"></span><span style="height:41%"></span><span style="height:38%"></span><span style="height:35%"></span><span style="height:42%"></span><span style="height:39%"></span><span style="height:36%"></span><span style="height:33%"></span><span class="now" style="height:30%"></span>
+              </div>
+              <div class="spark-meta"><span>最低 ¥2,019</span><span>常卖 ¥2,299</span><span>当前 ¥2,089</span></div>
+            </div>
+
+            <div class="card">
+              <h2>风险与说明</h2>
+              <ul class="bullets">
+                <li>需先领店铺券与平台券，未领取时按原价结算。</li>
+                <li>优惠可能随时失效，下单前以结算页为准。</li>
+                <li>「公开到手价」不含你的专属券；填入身份后展示「我的到手价」。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 06 心理价位 ===== -->
+        <section class="screen" id="s-target" aria-labelledby="targetTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="targetTitle">设个心理价</h2>
+            <span class="head-note">第 3 步 / 4</span>
+          </header>
+          <div class="scroll">
+            <div class="target-card receipt-flat">
+              <span class="eyebrow">你愿意为它付多少</span>
+              <div class="target-value"><span class="cur">¥</span><b id="targetValue">2,050</b></div>
+              <label class="sr-only" for="targetRange">心理价位</label>
+              <input type="range" id="targetRange" min="1800" max="2400" step="10" value="2050">
+              <div class="range-scale"><span>1,800</span><span>2,400</span></div>
+              <div class="suggest">
+                <div class="suggest-top">
+                  <span class="tag tag-good">建议 ¥2,050</span>
+                  <button class="linkbtn" data-action="use-suggest">用建议价</button>
+                </div>
+                <p class="small">近 90 天最低 ¥2,019，在最低价上浮 2%，更容易等到。</p>
+              </div>
+              <p class="status-line">当前最低 <b>¥2,069</b> · 距目标还差 <b>¥19</b></p>
+            </div>
+
+            <div class="card">
+              <h2>监控偏好</h2>
+              <label class="switch-row">
+                <span><b>接受平替</b><small>相似款达到目标价也提醒我</small></span>
+                <input type="checkbox" class="switch" checked>
+              </label>
+              <label class="switch-row">
+                <span><b>智能检查频率</b><small>离目标近时自动加密，大促期加密</small></span>
+                <input type="checkbox" class="switch" checked>
+              </label>
+              <div class="note-box tight">
+                <span>免费版可同时监控 10 件；到期前 3 天会提醒续期。</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" data-action="create-monitor">按 ¥2,050 帮我盯着</button>
+            <p class="tiny center">只在真正值得时提醒；22:30–08:00 不打扰。</p>
+          </div>
+        </section>
+
+        <!-- ===== 07 监控 ===== -->
+        <section class="screen" id="s-monitor" aria-labelledby="monitorTitle">
+          <header class="appbar">
+            <div class="wordmark"><span class="seal">好价</span><b>我的监控</b></div>
+            <button class="iconbtn" data-jump="profile">设置</button>
+          </header>
+          <div class="scroll">
+            <div class="section-head"><h2>监控中 · 2</h2><span class="tiny">最近检查 3 分钟前</span></div>
+
+            <article class="receipt watch">
+              <div class="watch-head">
+                <span class="row-thumb thumb-a">XM6</span>
+                <div class="watch-title"><b>Sony WH-1000XM6</b><span>目标 ¥2,050 · 当前 ¥2,069</span></div>
+                <span class="tag tag-good">接近目标</span>
+              </div>
+              <div class="progressbar"><span style="width:92%"></span></div>
+              <div class="watch-meta"><span>还差 ¥19</span><span>智能检查 · 每 4 小时</span></div>
+              <div class="plan-actions">
+                <button class="btn btn-ghost btn-sm" data-jump="detail">看当前方案</button>
+                <button class="btn btn-ghost btn-sm" data-jump="target">改目标价</button>
+              </div>
+            </article>
+
+            <article class="receipt watch">
+              <div class="watch-head">
+                <span class="row-thumb thumb-b">V15</span>
+                <div class="watch-title"><b>戴森 V15 Detect</b><span>目标 ¥3,200 · 当前 ¥3,499</span></div>
+                <span class="tag">监控中</span>
+              </div>
+              <div class="progressbar"><span style="width:78%"></span></div>
+              <div class="watch-meta"><span>还差 ¥299</span><span>每天检查 · 上次 12 分钟前</span></div>
+            </article>
+
+            <div class="section-head"><h2>已达标 · 1</h2></div>
+            <article class="receipt watch">
+              <span class="stamp stamp-red">达标</span>
+              <div class="watch-head">
+                <span class="row-thumb thumb-c">17</span>
+                <div class="watch-title"><b>iPhone 17 256G 黑色</b><span>目标 ¥5,999 · 当前 ¥5,879</span></div>
+              </div>
+              <div class="watch-meta"><span>低于目标 ¥120</span><span>2 小时前提醒过</span></div>
+            </article>
+
+            <div class="card reminder-preview">
+              <div class="section-head"><h2>提醒预览</h2><button class="linkbtn" data-jump="alert">试看</button></div>
+              <p class="small">今晚 20:00 汇总：2 件商品有降价动态。强提醒只在达标或历史新低时发。</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="主导航">
+            <button data-jump="home"><span>比价</span></button>
+            <button class="is-on" data-jump="monitor"><span>监控</span></button>
+            <button data-jump="profile"><span>我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ===== 08 截图核价 ===== -->
+        <section class="screen" id="s-verify" aria-labelledby="verifyTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="verifyTitle">截图核价</h2>
+            <span class="head-note">我的到手价</span>
+          </header>
+          <div class="scroll">
+            <p class="lede small">把你手机上的<strong>结算页截图</strong>发我，我核出你真正要付的钱——包括 88VIP、新客券和国补。</p>
+
+            <div class="upload" id="uploadZone" role="button" tabindex="0" aria-label="上传结算页截图">
+              <div class="upload-icon" aria-hidden="true">＋</div>
+              <b>上传结算页 / 付款页截图</b>
+              <span>或点这里用示例截图演示</span>
+              <em>请先遮挡收货地址与手机号；截图仅本次识别使用，不保存。</em>
+            </div>
+
+            <div class="mock-checkout" id="mockCheckout" hidden>
+              <div class="mock-head"><span>确认订单</span><span>示例截图</span></div>
+              <div class="mock-row"><span>Apple/Sony WH-1000XM6 黑色</span><b>¥2,799</b></div>
+              <div class="mock-row"><span>官方立减</span><b>−¥200</b></div>
+              <div class="mock-row"><span>店铺券</span><b>−¥150</b></div>
+              <div class="mock-row"><span>平台券</span><b>−¥200</b></div>
+              <div class="mock-row"><span>红包</span><b>−¥100</b></div>
+              <div class="mock-row"><span>88VIP 专享券</span><b>−¥60</b></div>
+              <div class="mock-row"><span>支付立减</span><b>−¥40</b></div>
+              <div class="mock-total"><span>实付款</span><b>¥2,049</b></div>
+              <div class="scanline"></div>
+            </div>
+
+            <div class="verify-result" id="verifyResult" hidden>
+              <article class="receipt bill">
+                <div class="bill-head">
+                  <div><span class="eyebrow">识别结果</span><h3>实付 ¥2,049</h3><p class="small">已读取 7 行明细 · 与系统估算相差 ¥40</p></div>
+                  <span class="stamp stamp-red">已核验</span>
+                </div>
+                <div class="compare">
+                  <div><span>系统估算</span><b>¥2,089</b></div>
+                  <div class="arrow" aria-hidden="true">→</div>
+                  <div><span>你实际付</span><b class="good">¥2,049</b></div>
+                </div>
+                <p class="reason"><b>差异原因：</b>支付立减 ¥40 未计入公开价。已记入你的专属优惠。</p>
+                <button class="btn btn-primary btn-block" data-action="recompare">按 ¥2,049 重新比价</button>
+              </article>
+              <p class="tiny center">这张截图不会保存；识别结果只用于本次算价。</p>
+            </div>
+
+            <div class="card">
+              <h2>为什么需要你截图？</h2>
+              <ul class="bullets">
+                <li>官方接口只返回公开价，拿不到你的 88VIP、新客券、定向券。</li>
+                <li>截图看到的是平台算给你的真实实付金额，比任何估算都准。</li>
+                <li>我们不会读取你的屏幕，也不代替你操作 App。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 09 提醒 ===== -->
+        <section class="screen screen-dark" id="s-alert" aria-labelledby="alertTitle">
+          <div class="lock">
+            <div class="lock-time">20:04</div>
+            <div class="lock-date">11 月 28 日 周五</div>
+            <div class="pushcard">
+              <div class="push-head"><span class="push-app">好价</span><b>好价提醒</b><span class="push-now">现在</span></div>
+              <h3 id="alertTitle">你盯的耳机降到目标价了</h3>
+              <p>Sony WH-1000XM6 京东自营 <b>¥2,049</b>，低于你的目标价 ¥2,050。含 88VIP 券与支付立减，已核验。</p>
+              <div class="push-actions">
+                <button class="btn btn-primary btn-sm" data-jump="detail">立即查看</button>
+                <button class="btn btn-ghost btn-sm" data-jump="monitor">稍后</button>
+              </div>
+            </div>
+            <p class="lock-note">22:30–08:00 不推送；强提醒仅限达标 / 历史新低 / 限时券将过期。</p>
+          </div>
+        </section>
+
+        <!-- ===== 10 我的 ===== -->
+        <section class="screen" id="s-profile" aria-labelledby="profileTitle">
+          <header class="screenhead">
+            <button class="back" data-back aria-label="返回">←</button>
+            <h2 id="profileTitle">我的</h2>
+            <span class="head-note">身份影响到手价</span>
+          </header>
+          <div class="scroll">
+            <div class="card profile-card">
+              <div class="avatar" aria-hidden="true">D</div>
+              <div><b>戴维</b><span class="small">杭州 · 已用 46 天</span></div>
+              <button class="linkbtn">编辑</button>
+            </div>
+
+            <div class="card">
+              <div class="section-head"><h2>身份档案</h2><span class="tiny">用于算「我的到手价」</span></div>
+              <ul class="facts">
+                <li><span>88VIP</span><b class="good">已开通</b></li>
+                <li><span>京东 PLUS</span><b>未开通</b></li>
+                <li><span>新客状态</span><b>否</b></li>
+                <li><span>收货城市</span><b>杭州（国补可用）</b></li>
+              </ul>
+              <p class="tiny">只用于算价与提醒，不做差别定价。可随时修改或清空。</p>
+            </div>
+
+            <div class="ledger-stat">
+              <div class="stat-main"><span class="cur">¥</span>1,286</div>
+              <div class="stat-side"><b>本月为你省下</b><span>12 次比价 · 3 个监控 · 1 次核价</span></div>
+            </div>
+
+            <div class="card">
+              <div class="section-head"><h2>提醒</h2></div>
+              <label class="switch-row"><span><b>降价提醒</b><small>达标 / 历史新低 / 限时券将过期</small></span><input type="checkbox" class="switch" checked></label>
+              <label class="switch-row"><span><b>夜间免打扰</b><small>22:30–08:00 不推送，次日补发</small></span><input type="checkbox" class="switch" checked></label>
+              <label class="switch-row"><span><b>每日汇总</b><small>每晚 20:00 一条，可关</small></span><input type="checkbox" class="switch" checked></label>
+            </div>
+
+            <div class="card">
+              <div class="section-head"><h2>说明</h2></div>
+              <ul class="bullets">
+                <li>通过购买链接成交，我们可能获得佣金；排序不以佣金为唯一依据。</li>
+                <li>AI 生成的推荐理由与价格解读已带 AI 标识。</li>
+                <li>价格与优惠为预估值，以平台结算页为准。</li>
+              </ul>
+              <button class="textlink" data-jump="verify">了解「我的到手价」</button>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="主导航">
+            <button data-jump="home"><span>比价</span></button>
+            <button data-jump="monitor"><span>监控</span></button>
+            <button class="is-on" data-jump="profile"><span>我的</span></button>
+          </nav>
+        </section>
+
+        <!-- tabbar for home -->
+        <nav class="tabbar tabbar-home" id="tabHome" aria-label="主导航">
+          <button class="is-on" data-jump="home"><span>比价</span></button>
+          <button data-jump="monitor"><span>监控</span></button>
+          <button data-jump="profile"><span>我的</span></button>
+        </nav>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="stage-note">好价助手 · Phase 0 可用性测试原型 · 演示数据 · 2026-11-28</p>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+{
+  "report_type": "screenshot_eval",
+  "report_version": "0.1",
+  "generated_at": "2026-11-28T15:12:47+08:00",
+  "python_version": "3.13.5",
+  "paths": {
+    "pred": "/Users/dengwei.daviant/Desktop/for-me/ai-deal-assistant/phase0/03-截图识别/pred_labels.jsonl",
+    "labels": "/Users/dengwei.daviant/Desktop/for-me/ai-deal-assistant/phase0/03-截图识别/seed_labels.jsonl"
+  },
+  "args": {
+    "min_samples": 5,
+    "reliable_samples": 30
+  },
+  "dataset": {
+    "labels": 12,
+    "missing_predictions": 0,
+    "multi_product_labels": 0,
+    "screenshot_types": {
+      "detail_page": 4,
+      "note": 2,
+      "live": 1,
+      "cart": 1,
+      "checkout_page": 3,
+      "search_page": 1
+    },
+    "platforms": {
+      "taobao": 5,
+      "jd": 2,
+      "xiaohongshu": 2,
+      "douyin": 1,
+      "pdd": 2
+    },
+    "spec_missing": 0,
+    "confidence_available": 12,
+    "synthetic": true
+  },
+  "metrics": {
+    "brand_accuracy": {
+      "value": 0.9167,
+      "n": 12,
+      "correct": 11,
+      "ci95": [
+        0.6461,
+        0.9851
+      ],
+      "status": "INSUFFICIENT",
+      "threshold": 0.9,
+      "compare": "gte",
+      "source": "[假设] 品牌单指标建议门槛"
+    },
+    "model_accuracy": {
+      "value": 0.9167,
+      "n": 12,
+      "correct": 11,
+      "ci95": [
+        0.6461,
+        0.9851
+      ],
+      "status": "INSUFFICIENT",
+      "threshold": 0.85,
+      "compare": "gte",
+      "source": "[假设] 型号单指标建议门槛"
+    },
+    "brand_model_accuracy": {
+      "value": 0.8333,
+      "n": 12,
+      "correct": 10,
+      "ci95": [
+        0.552,
+        0.953
+      ],
+      "status": "INSUFFICIENT",
+      "threshold": 0.85,
+      "compare": "gte",
+      "source": "PRD 07 §4 / Phase 0 G4：品牌+型号识别准确率 ≥85%"
+    },
+    "spec_all_accuracy": {
+      "value": 0.8333,
+      "n": 12,
+      "correct": 10,
+      "ci95": [
+        0.552,
+        0.953
+      ],
+      "status": "INSUFFICIENT",
+      "threshold": 0.85,
+      "compare": "gte",
+      "source": "[假设] 规格整条全对率"
+    },
+    "checkout_paid_accuracy_1": {
+      "value": 0.6667,
+      "n": 3,
+      "correct": 2,
+      "ci95": [
+        0.2077,
+        0.9385
+      ],
+      "status": "SKIP",
+      "threshold": 0.95,
+      "compare": "gte",
+      "source": "PRD 03 F4.4：结算页实付金额识别准确率 ≥95%"
+    },
+    "spec_fields": {
+      "capacity": {
+        "value": 0.8571,
+        "n": 7,
+        "correct": 6,
+        "ci95": [
+          0.4869,
+          0.9743
+        ],
+        "errors": [
+          {
+            "id": "seed-012",
+            "field": "capacity",
+            "gold": "30ml",
+            "pred": "50ml"
+          }
+        ]
+      },
+      "color": {
+        "value": 0.875,
+        "n": 8,
+        "correct": 7,
+        "ci95": [
+          0.5291,
+          0.9776
+        ],
+        "errors": [
+          {
+            "id": "seed-011",
+            "field": "color",
+            "gold": "曜黑",
+            "pred": "云白"
+          }
+        ]
+      },
+      "version": {
+        "value": 1.0,
+        "n": 12,
+        "correct": 12,
+        "ci95": [
+          0.7575,
+          1.0
+        ],
+        "errors": []
+      },
+      "condition": {
+        "value": 1.0,
+        "n": 12,
+        "correct": 12,
+        "ci95": [
+          0.7575,
+          1.0
+        ],
+        "errors": []
+      }
+    },
+    "confidence_ece": {
+      "value": 0.0967,
+      "n": 12,
+      "status": "INSUFFICIENT",
+      "note": "overall 置信度 vs 品牌+型号联合正确",
+      "threshold": 0.1,
+      "compare": "lte",
+      "source": "[假设] ECE ≤0.10 视为校准可接受"
+    },
+    "checkout_paid_mae": {
+      "value": 3.3333,
+      "n": 3,
+      "status": "SKIP",
+      "threshold": 5.0,
+      "compare": "lte",
+      "source": "[假设] MAE ≤5 元"
+    },
+    "promo_completeness": {
+      "value": 0.8571,
+      "n": 7,
+      "samples": 3,
+      "complete_samples": 2,
+      "status": "INSUFFICIENT",
+      "note": "micro recall：金标优惠行被识别出的比例（类型+金额±1 元匹配）",
+      "threshold": 0.9,
+      "compare": "gte",
+      "source": "PRD 03 F4.4：优惠明细完整率 ≥90%"
+    },
+    "promo_precision": {
+      "value": 1.0,
+      "n": 6,
+      "samples": 3,
+      "status": "",
+      "note": "预测优惠行中能对上金标的比例"
+    },
+    "estimate_diff_within_5": {
+      "value": 0.5833,
+      "n": 12,
+      "status": "INSUFFICIENT",
+      "threshold": 0.8,
+      "compare": "gte",
+      "source": "[假设] 估算与核价差 ≤5 元比例"
+    }
+  },
+  "calibration": {
+    "n": 12,
+    "ece": 0.0967,
+    "brier": 0.0255,
+    "bins": [
+      {
+        "bin": "0.3-0.4",
+        "n": 1,
+        "avg_confidence": 0.35,
+        "accuracy": 0.0,
+        "gap": 0.35
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 1,
+        "avg_confidence": 0.4,
+        "accuracy": 0.0,
+        "gap": 0.4
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 10,
+        "avg_confidence": 0.959,
+        "accuracy": 1.0,
+        "gap": 0.041
+      }
+    ]
+  },
+  "confusion": {
+    "brand_pairs": [
+      {
+        "gold": "澄光",
+        "pred": "澄光",
+        "count": 4
+      },
+      {
+        "gold": "声浪",
+        "pred": "声浪",
+        "count": 3
+      },
+      {
+        "gold": "简厨",
+        "pred": "简厨",
+        "count": 2
+      },
+      {
+        "gold": "步风",
+        "pred": "步风",
+        "count": 2
+      },
+      {
+        "gold": "简厨",
+        "pred": "简橱",
+        "count": 1
+      }
+    ],
+    "model_pairs": [
+      {
+        "gold": "airpro3",
+        "pred": "airpro3",
+        "count": 3
+      },
+      {
+        "gold": "水润精华",
+        "pred": "水润精华",
+        "count": 3
+      },
+      {
+        "gold": "空气炸锅k5",
+        "pred": "空气炸锅k5",
+        "count": 3
+      },
+      {
+        "gold": "疾风跑鞋2",
+        "pred": "疾风跑鞋2",
+        "count": 2
+      },
+      {
+        "gold": "水润精华",
+        "pred": "清润精华",
+        "count": 1
+      }
+    ],
+    "spec_errors": [
+      {
+        "id": "seed-012",
+        "field": "capacity",
+        "gold": "30ml",
+        "pred": "50ml"
+      },
+      {
+        "id": "seed-011",
+        "field": "color",
+        "gold": "曜黑",
+        "pred": "云白"
+      }
+    ]
+  },
+  "checkout": {
+    "n_gold_with_paid": 3,
+    "n_pairs": 3,
+    "missing_prediction": 0,
+    "accuracy_at_1": 0.6667,
+    "mae": 3.3333,
+    "rmse": 5.7735,
+    "mape": 0.0124,
+    "mean_error": 3.3333,
+    "errors": [
+      {
+        "id": "seed-008",
+        "gold": 269.0,
+        "pred": 279.0
+      }
+    ]
+  },
+  "promo": {
+    "gold_total": 7,
+    "pred_total": 6,
+    "matched": 6,
+    "samples": 3,
+    "complete_samples": 2,
+    "missing_samples": 0,
+    "errors": [
+      {
+        "id": "seed-006",
+        "unmatched_gold": [
+          {
+            "type": "红包",
+            "name": "无门槛红包",
+            "amount": 10.0
+          }
+        ],
+        "pred_lines": [
+          {
+            "type": "店铺券",
+            "name": "满 999 减 100",
+            "amount": 100.0
+          },
+          {
+            "type": "平台券",
+            "name": "平台补贴券",
+            "amount": 50.0
+          }
+        ]
+      }
+    ]
+  },
+  "estimate_diff": {
+    "n": 12,
+    "mean": 0.5,
+    "median": 0.0,
+    "mean_abs": 7.8333,
+    "median_abs": 2.0,
+    "p90_abs": 20.0,
+    "within_1": 0.5,
+    "within_5": 0.5833,
+    "buckets": [
+      {
+        "range": "≤ -100",
+        "count": 0,
+        "ratio": 0.0
+      },
+      {
+        "range": "-100 ~ -20",
+        "count": 1,
+        "ratio": 0.0833
+      },
+      {
+        "range": "-20 ~ -5",
+        "count": 2,
+        "ratio": 0.1667
+      },
+      {
+        "range": "-5 ~ -1",
+        "count": 1,
+        "ratio": 0.0833
+      },
+      {
+        "range": "-1 ~ 1",
+        "count": 6,
+        "ratio": 0.5
+      },
+      {
+        "range": "1 ~ 5",
+        "count": 0,
+        "ratio": 0.0
+      },
+      {
+        "range": "5 ~ 20",
+        "count": 1,
+        "ratio": 0.0833
+      },
+      {
+        "range": "20 ~ 100",
+        "count": 1,
+        "ratio": 0.0833
+      },
+      {
+        "range": "> 100",
+        "count": 0,
+        "ratio": 0.0
+      }
+    ],
+    "by_platform": {
+      "taobao": {
+        "n": 5,
+        "mean": -6.0,
+        "median": 0.0,
+        "within_5": 0.6
+      },
+      "jd": {
+        "n": 2,
+        "mean": -5.0,
+        "median": -5.0,
+        "within_5": 0.5
+      },
+      "xiaohongshu": {
+        "n": 2,
+        "mean": 10.0,
+        "median": 10.0,
+        "within_5": 0.5
+      },
+      "douyin": {
+        "n": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "within_5": 1.0
+      },
+      "pdd": {
+        "n": 2,
+        "mean": 13.0,
+        "median": 13.0,
+        "within_5": 0.5
+      }
+    }
+  },
+  "warnings": [
+    "数据含 synthetic=true 的合成种子样例：仅用于验证脚本链路，不得作为 Gate 0 结论。"
+  ],
+  "evaluation": {
+    "verdict": "INSUFFICIENT",
+    "counts": {
+      "pass": 0,
+      "fail": 0,
+      "insufficient": 7,
+      "skip": 2
+    },
+    "details": {
+      "brand_accuracy": {
+        "value": 0.9167,
+        "n": 12,
+        "correct": 11,
+        "ci95": [
+          0.6461,
+          0.9851
+        ],
+        "status": "INSUFFICIENT",
+        "threshold": 0.9,
+        "compare": "gte",
+        "source": "[假设] 品牌单指标建议门槛"
+      },
+      "model_accuracy": {
+        "value": 0.9167,
+        "n": 12,
+        "correct": 11,
+        "ci95": [
+          0.6461,
+          0.9851
+        ],
+        "status": "INSUFFICIENT",
+        "threshold": 0.85,
+        "compare": "gte",
+        "source": "[假设] 型号单指标建议门槛"
+      },
+      "brand_model_accuracy": {
+        "value": 0.8333,
+        "n": 12,
+        "correct": 10,
+        "ci95": [
+          0.552,
+          0.953
+        ],
+        "status": "INSUFFICIENT",
+        "threshold": 0.85,
+        "compare": "gte",
+        "source": "PRD 07 §4 / Phase 0 G4：品牌+型号识别准确率 ≥85%"
+      },
+      "spec_all_accuracy": {
+        "value": 0.8333,
+        "n": 12,
+        "correct": 10,
+        "ci95": [
+          0.552,
+          0.953
+        ],
+        "status": "INSUFFICIENT",
+        "threshold": 0.85,
+        "compare": "gte",
+        "source": "[假设] 规格整条全对率"
+      },
+      "confidence_ece": {
+        "value": 0.0967,
+        "n": 12,
+        "status": "INSUFFICIENT",
+        "note": "overall 置信度 vs 品牌+型号联合正确",
+        "threshold": 0.1,
+        "compare": "lte",
+        "source": "[假设] ECE ≤0.10 视为校准可接受"
+      },
+      "checkout_paid_accuracy_1": {
+        "value": 0.6667,
+        "n": 3,
+        "correct": 2,
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "status": "SKIP",
+        "threshold": 0.95,
+        "compare": "gte",
+        "source": "PRD 03 F4.4：结算页实付金额识别准确率 ≥95%"
+      },
+      "checkout_paid_mae": {
+        "value": 3.3333,
+        "n": 3,
+        "status": "SKIP",
+        "threshold": 5.0,
+        "compare": "lte",
+        "source": "[假设] MAE ≤5 元"
+      },
+      "promo_completeness": {
+        "value": 0.8571,
+        "n": 7,
+        "samples": 3,
+        "complete_samples": 2,
+        "status": "INSUFFICIENT",
+        "note": "micro recall：金标优惠行被识别出的比例（类型+金额±1 元匹配）",
+        "threshold": 0.9,
+        "compare": "gte",
+        "source": "PRD 03 F4.4：优惠明细完整率 ≥90%"
+      },
+      "estimate_diff_within_5": {
+        "value": 0.5833,
+        "n": 12,
+        "status": "INSUFFICIENT",
+        "threshold": 0.8,
+        "compare": "gte",
+        "source": "[假设] 估算与核价差 ≤5 元比例"
+      }
+    }
+  },
+  "thresholds": {
+    "brand_accuracy": {
+      "value": 0.9,
+      "compare": "gte",
+      "source": "[假设] 品牌单指标建议门槛"
+    },
+    "model_accuracy": {
+      "value": 0.85,
+      "compare": "gte",
+      "source": "[假设] 型号单指标建议门槛"
+    },
+    "brand_model_accuracy": {
+      "value": 0.85,
+      "compare": "gte",
+      "source": "PRD 07 §4 / Phase 0 G4：品牌+型号识别准确率 ≥85%"
+    },
+    "spec_all_accuracy": {
+      "value": 0.85,
+      "compare": "gte",
+      "source": "[假设] 规格整条全对率"
+    },
+    "confidence_ece": {
+      "value": 0.1,
+      "compare": "lte",
+      "source": "[假设] ECE ≤0.10 视为校准可接受"
+    },
+    "checkout_paid_accuracy_1": {
+      "value": 0.95,
+      "compare": "gte",
+      "source": "PRD 03 F4.4：结算页实付金额识别准确率 ≥95%"
+    },
+    "checkout_paid_mae": {
+      "value": 5.0,
+      "compare": "lte",
+      "source": "[假设] MAE ≤5 元"
+    },
+    "promo_completeness": {
+      "value": 0.9,
+      "compare": "gte",
+      "source": "PRD 03 F4.4：优惠明细完整率 ≥90%"
+    },
+    "estimate_diff_within_5": {
+      "value": 0.8,
+      "compare": "gte",
+      "source": "[假设] 估算与核价差 ≤5 元比例"
+    }
+  },
+  "metric_definitions": {
+    "brand_accuracy": "品牌归一化（NFKC/别名/去空白）后完全一致",
+    "model_accuracy": "型号归一化后完全一致",
+    "brand_model_accuracy": "品牌与型号同时一致（Gate 0 - G4 主指标）",
+    "spec_all_accuracy": "容量/颜色/版本/成色全部一致（金标提供的字段）",
+    "confidence_ece": "10 分桶期望校准误差，overall 置信度 vs 品牌+型号联合正确",
+    "checkout_paid_accuracy_1": "结算页实付金额误差 ≤1 元占比（缺预测按错误计）",
+    "checkout_paid_mae": "有预测样本的平均绝对误差",
+    "promo_completeness": "金标优惠行被识别比例（类型 + 金额 ±1 元一对一匹配）",
+    "estimate_diff_within_5": "系统估算到手价与人工金标到手价差 ≤5 元比例"
+  },
+  "sample_note": "样本量 <30 时标记 INSUFFICIENT，不下通过/不通过结论；合成种子数据不用于 Gate 0 结论。"
+}

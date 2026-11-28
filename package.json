@@ -1,0 +1,20 @@
+{
+  "name": "ai-deal-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 好价助手 · 购物场景个人 Agent（monorepo）",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "mvp": "pnpm --filter @deal/mvp start",
+    "web": "pnpm --filter @deal/mvp web",
+    "typecheck": "pnpm -r --workspace-concurrency=1 --if-present typecheck",
+    "build:web": "pnpm --filter @deal/mvp build:web",
+    "clean": "pnpm -r --if-present clean"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}
