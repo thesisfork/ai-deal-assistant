@@ -16,13 +16,24 @@ import {
 interface Props {
   result: SearchResult;
   mode: PriceMode;
+  dataSource: 'real' | 'mock' | null;
+  warnings?: string[];
   onChangeMode: (mode: PriceMode) => void;
   onOpenPlan: (plan: Plan) => void;
   onBack: () => void;
   onRestart: () => void;
 }
 
-export function ResultsScreen({ result, mode, onChangeMode, onOpenPlan, onBack, onRestart }: Props) {
+export function ResultsScreen({
+  result,
+  mode,
+  dataSource,
+  warnings = [],
+  onChangeMode,
+  onOpenPlan,
+  onBack,
+  onRestart,
+}: Props) {
   const buyable = result.plans.filter((plan) => !plan.isWaitPlan);
   const lowest = mode === 'mine' ? result.summary.lowestMine : result.summary.lowestPublic;
   const difference = result.summary.lowestPublic - result.summary.lowestMine;
@@ -49,12 +60,23 @@ export function ResultsScreen({ result, mode, onChangeMode, onOpenPlan, onBack, 
               <Body style={styles.productName}>{result.entity.name}</Body>
               <Caption>{result.entity.spec}</Caption>
             </View>
-            <Tag label={`${result.summary.platformCount} 个平台`} tone="good" />
+            <View style={styles.tagStack}>
+              <Tag
+                label={dataSource === 'real' ? '真实接口' : '演示数据'}
+                tone={dataSource === 'real' ? 'good' : 'warn'}
+              />
+              <Tag label={`${result.summary.platformCount} 个平台`} tone="good" />
+            </View>
           </View>
           <View style={styles.metaRow}>
             <Caption>{buyable.length} 个可买方案</Caption>
-            <Caption>抓取于 12 分钟前</Caption>
+            <Caption>{result.summary.historyAvailable ? '历史价已接入' : '历史价待接入'}</Caption>
           </View>
+          {warnings.length > 0 ? (
+            <Caption style={styles.warning} numberOfLines={2}>
+              {warnings[0]}
+            </Caption>
+          ) : null}
         </ReceiptCard>
 
         <View style={styles.modeRow}>
@@ -120,6 +142,8 @@ const styles = StyleSheet.create({
   productBody: { flex: 1 },
   productName: { color: colors.ink, fontSize: 14, fontWeight: '600' },
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 },
+  tagStack: { alignItems: 'flex-end', gap: 4 },
+  warning: { marginTop: 8, color: '#8A5B12', lineHeight: 16 },
   modeRow: {
     flexDirection: 'row',
     alignItems: 'center',

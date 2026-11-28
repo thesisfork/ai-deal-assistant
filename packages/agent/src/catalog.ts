@@ -24,6 +24,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     },
     aliases: ['sony', 'wh-1000xm6', 'wh1000xm6', 'xm6', '索尼', '降噪耳机', '耳机'],
     history: {
+      available: true,
       points: [
         2380, 2340, 2300, 2280, 2320, 2360, 2400, 2380, 2340, 2300,
         2260, 2220, 2280, 2320, 2380, 2420, 2380, 2340, 2300, 2240,
@@ -111,6 +112,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     },
     aliases: ['dyson', 'v15', '戴森', '吸尘器'],
     history: {
+      available: true,
       points: [
         3899, 3849, 3799, 3749, 3799, 3849, 3899, 3849, 3799, 3749,
         3699, 3649, 3699, 3749, 3799, 3849, 3799, 3749, 3699, 3649,
@@ -198,6 +200,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     },
     aliases: ['iphone', 'iphone17', 'iphone 17', '苹果17', '苹果 17', '手机', '256g'],
     history: {
+      available: true,
       points: [
         6399, 6349, 6299, 6249, 6299, 6349, 6399, 6349, 6299, 6249,
         6199, 6149, 6199, 6249, 6299, 6349, 6299, 6249, 6199, 6149,

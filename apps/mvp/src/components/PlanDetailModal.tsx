@@ -79,7 +79,7 @@ export function PlanDetailModal({ plan, history, mode, visible, onClose, onBuy }
               </View>
             </ReceiptCard>
 
-            {history ? (
+            {history?.available ? (
               <ReceiptCard style={{ marginTop: 14 }}>
                 <SectionTitle
                   title="近 90 天价格"
@@ -92,7 +92,14 @@ export function PlanDetailModal({ plan, history, mode, visible, onClose, onBuy }
                   <Caption>当前 ¥{(mode === 'mine' ? plan.mineTotal : plan.publicTotal).toLocaleString('zh-CN')}</Caption>
                 </View>
               </ReceiptCard>
-            ) : null}
+            ) : (
+              <ReceiptCard style={{ marginTop: 14 }}>
+                <SectionTitle title="近 90 天价格" right={<Tag label="待接入" tone="warn" />} />
+                <Body style={styles.historyEmpty}>
+                  真实数据模式暂未接入历史价数据服务（L2）。接入「海纳 / 慢慢买」后展示历史最低、常卖价与分位。
+                </Body>
+              </ReceiptCard>
+            )}
 
             {plan.risks.length > 0 ? (
               <ReceiptCard style={{ marginTop: 14 }}>
@@ -161,6 +168,7 @@ const styles = StyleSheet.create({
   },
   reasonText: { fontSize: 12, lineHeight: 20, marginTop: 4 },
   historyMeta: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
+  historyEmpty: { fontSize: 11.5, lineHeight: 19, color: colors.ink2, marginTop: 8 },
   riskRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 3 },
   riskDot: { color: colors.green, marginRight: 6, fontSize: 14, lineHeight: 20 },
   riskText: { flex: 1, fontSize: 12, lineHeight: 20 },

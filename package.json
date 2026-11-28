@@ -12,9 +12,14 @@
     "web": "pnpm --filter @deal/mvp web",
     "typecheck": "pnpm -r --workspace-concurrency=1 --if-present typecheck",
     "build:web": "pnpm --filter @deal/mvp build:web",
-    "clean": "pnpm -r --if-present clean"
+    "clean": "pnpm -r --if-present clean",
+    "api": "pnpm --filter @deal/api start",
+    "api:dev": "pnpm --filter @deal/api dev",
+    "check:adapters": "pnpm --filter @deal/adapters check"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   }
 }

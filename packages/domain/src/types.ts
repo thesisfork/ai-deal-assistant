@@ -117,6 +117,8 @@ export interface Plan {
 }
 
 export interface PriceHistory {
+  /** 是否有可用的历史价数据（真实模式在未接入 L2 数据服务时为 false） */
+  available: boolean;
   /** 近 30 天价格点（元） */
   points: number[];
   min90: number;
@@ -136,6 +138,7 @@ export interface SearchResult {
     lowestMine: number;
     savingVsMode: number;
     platformCount: number;
+    historyAvailable: boolean;
   };
 }
 

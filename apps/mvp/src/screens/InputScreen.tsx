@@ -65,7 +65,7 @@ export function InputScreen({ value, onChangeText, onStart, profile, onToggleMem
         </View>
         <Button label="开始比价" onPress={onStart} />
         <Caption style={styles.tinyCenter}>
-          MVP 演示：接入 mock 三平台数据，不调用真实平台接口
+          数据源：本地 API（淘宝/京东/多多联盟；未配置凭据时自动用演示数据）
         </Caption>
       </ReceiptCard>
 

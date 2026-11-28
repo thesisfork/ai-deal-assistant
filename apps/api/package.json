@@ -1,0 +1,23 @@
+{
+  "name": "@deal/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地 API 网关：真实联盟数据接入 + LLM 解析 + 到手价/方案计算（无凭据时回退演示数据）",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "fake-gateway": "tsx scripts/fake-gateway.ts"
+  },
+  "dependencies": {
+    "@deal/adapters": "workspace:*",
+    "@deal/agent": "workspace:*",
+    "@deal/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3"
+  }
+}

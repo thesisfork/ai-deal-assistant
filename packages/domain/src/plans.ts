@@ -28,10 +28,12 @@ function scoreOffer(offer: Offer, landed: LandedPrice, total: number, history: P
   const tags: string[] = [];
   if (offer.shopType === 'self') tags.push('自营');
   if (offer.shopType === 'flagship') tags.push('官方旗舰');
-  if (total <= history.min90) tags.push('历史低价');
-  else if (total <= history.min90 * 1.05) tags.push('近 90 天低位');
-  if (history.modePrice > 0 && total <= history.modePrice * 0.9) {
-    tags.push(`低于常卖价 ${Math.round((1 - total / history.modePrice) * 100)}%`);
+  if (history.available) {
+    if (total <= history.min90) tags.push('历史低价');
+    else if (total <= history.min90 * 1.05) tags.push('近 90 天低位');
+    if (history.modePrice > 0 && total <= history.modePrice * 0.9) {
+      tags.push(`低于常卖价 ${Math.round((1 - total / history.modePrice) * 100)}%`);
+    }
   }
   if (offer.coupons.some((c) => c.claimRequired)) tags.push('需领券');
   if (landed.mineExtraLines.some((l) => l.kind === 'member')) tags.push('含会员券');
@@ -104,7 +106,7 @@ export function buildPlans(
 
   const lowest = scored[0]?.total ?? 0;
   const waitTarget = Math.round(history.min90 * 1.02);
-  if (scored.length > 0 && lowest > waitTarget) {
+  if (history.available && scored.length > 0 && lowest > waitTarget) {
     const emptyLanded: LandedPrice = {
       publicTotal: waitTarget,
       mineTotal: waitTarget,
@@ -148,8 +150,9 @@ export function buildPlans(
     summary: {
       lowestPublic,
       lowestMine,
-      savingVsMode: Math.max(0, Math.round(history.modePrice - basis)),
+      savingVsMode: history.available ? Math.max(0, Math.round(history.modePrice - basis)) : 0,
       platformCount: new Set(offers.map((o) => o.platform)).size,
+      historyAvailable: history.available,
     },
   };
 }

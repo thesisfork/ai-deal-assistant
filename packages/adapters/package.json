@@ -1,0 +1,17 @@
+{
+  "name": "@deal/adapters",
+  "version": "0.1.0",
+  "private": true,
+  "description": "真实电商联盟 API 适配层（淘宝联盟 / 京东联盟 / 多多进宝）：签名、请求、字段归一",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check": "tsx scripts/check.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3"
+  }
+}

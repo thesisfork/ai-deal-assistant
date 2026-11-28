@@ -10,18 +10,21 @@ import type {
   Plan,
   PriceMode,
   ProductEntity,
+  SearchApiResponse,
   SearchResult,
   UserProfile,
 } from '@deal/domain';
 import { initialSteps, runMockAgent } from '@deal/agent';
 import { colors } from '@deal/ui';
 import { PlanDetailModal } from './components/PlanDetailModal';
+import { fetchSearch } from './lib/api';
 import { InputScreen } from './screens/InputScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
 import { SearchingScreen } from './screens/SearchingScreen';
 import { appTheme } from './theme';
 
 type Screen = 'input' | 'searching' | 'results';
+type DataSource = 'real' | 'mock';
 
 const INITIAL_PROFILE: UserProfile = {
   nickname: '戴维',
@@ -30,6 +33,12 @@ const INITIAL_PROFILE: UserProfile = {
   city: '杭州',
   paymentDiscount: 40,
 };
+
+const PLATFORM_STEPS: Array<{ id: 'taobao' | 'jd' | 'pdd'; label: string }> = [
+  { id: 'taobao', label: '搜索淘宝 / 天猫' },
+  { id: 'jd', label: '搜索京东' },
+  { id: 'pdd', label: '搜索拼多多' },
+];
 
 function AppContent() {
   const [screen, setScreen] = useState<Screen>('input');
@@ -40,10 +49,62 @@ function AppContent() {
   const [thoughts, setThoughts] = useState<string[]>([]);
   const [result, setResult] = useState<SearchResult | null>(null);
   const [mode, setMode] = useState<PriceMode>('mine');
+  const [dataSource, setDataSource] = useState<DataSource | null>(null);
+  const [sourceWarnings, setSourceWarnings] = useState<string[]>([]);
   const [detailPlan, setDetailPlan] = useState<Plan | null>(null);
   const [snack, setSnack] = useState('');
   const [busy, setBusy] = useState(false);
   const runIdRef = useRef(0);
+
+  const applyApiResult = useCallback(
+    (response: SearchApiResponse, runId: number) => {
+      if (runId !== runIdRef.current) return;
+      const { result: searchResult, meta } = response;
+      setDataSource(meta.mode);
+      setSourceWarnings(meta.warnings);
+      setEntity(searchResult.entity);
+      setResult(searchResult);
+      setThoughts(meta.thoughts);
+
+      const nextSteps: AgentStep[] = [
+        {
+          id: 'understand',
+          label: '识别商品',
+          status: 'done',
+          detail: searchResult.entity.name.slice(0, 18) || '已确认',
+        },
+      ];
+      for (const platform of PLATFORM_STEPS) {
+        const count = meta.platforms[platform.id];
+        nextSteps.push({
+          id: platform.id,
+          label: platform.label,
+          status: 'done',
+          detail: count === undefined ? '未配置凭据' : `${count} 个报价`,
+        });
+      }
+      nextSteps.push({
+        id: 'compare',
+        label: '计算到手价',
+        status: 'done',
+        detail: `已算清 ${searchResult.offers.length} 个到手价`,
+      });
+      nextSteps.push({
+        id: 'plan',
+        label: '生成购买方案',
+        status: 'done',
+        detail: `${searchResult.plans.filter((plan) => !plan.isWaitPlan).length} 个方案`,
+      });
+      setSteps(nextSteps);
+
+      const hasMember = profile.membership.taobao88Vip || profile.membership.jdPlus;
+      setMode(hasMember ? 'mine' : 'public');
+      setTimeout(() => {
+        if (runId === runIdRef.current) setScreen('results');
+      }, 420);
+    },
+    [profile.membership.jdPlus, profile.membership.taobao88Vip],
+  );
 
   const runSearch = useCallback(async () => {
     const query = input.trim();
@@ -58,10 +119,28 @@ function AppContent() {
     setBusy(true);
     setScreen('searching');
     setSteps(initialSteps());
-    setThoughts([]);
+    setThoughts(['正在连接数据服务…']);
     setResult(null);
     setEntity(null);
+    setDataSource(null);
+    setSourceWarnings([]);
 
+    // 1) 优先调用本地 API（真实联盟适配层；未配置凭据时 API 返回演示数据）
+    try {
+      const response = await fetchSearch(query, profile);
+      if (runId !== runIdRef.current) return;
+      applyApiResult(response, runId);
+      setBusy(false);
+      return;
+    } catch (apiError) {
+      if (runId !== runIdRef.current) return;
+      const message = (apiError as Error).message;
+      setThoughts([`本地 API 不可用：${message}`, '已切换本地演示数据']);
+      setSourceWarnings([`API 未连接（${message}）`]);
+    }
+
+    // 2) 回退：内置 mock Agent（离线可用）
+    setDataSource('mock');
     let latest: SearchResult | null = null;
     try {
       for await (const event of runMockAgent(query, profile, { stepDelayMs: 380 })) {
@@ -95,7 +174,7 @@ function AppContent() {
     } finally {
       if (runId === runIdRef.current) setBusy(false);
     }
-  }, [busy, input, profile]);
+  }, [applyApiResult, busy, input, profile]);
 
   const cancelSearch = useCallback(() => {
     runIdRef.current += 1;
@@ -124,6 +203,8 @@ function AppContent() {
     setBusy(false);
     setResult(null);
     setEntity(null);
+    setDataSource(null);
+    setSourceWarnings([]);
     setScreen('input');
   }, []);
 
@@ -141,7 +222,7 @@ function AppContent() {
               profile={profile}
               onToggleMember={toggleMember}
               onOpenAbout={() =>
-                setSnack('AI 好价助手 MVP：输入 → AI 搜价 → AI 比价 → AI 给方案。演示数据，不接真实平台。')
+                setSnack('数据源：本地 API（淘宝联盟/京东联盟/多多进宝）；未配置凭据时自动使用演示数据。')
               }
             />
           ) : null}
@@ -159,6 +240,8 @@ function AppContent() {
             <ResultsScreen
               result={result}
               mode={mode}
+              dataSource={dataSource}
+              warnings={sourceWarnings}
               onChangeMode={setMode}
               onOpenPlan={setDetailPlan}
               onBack={restart}
